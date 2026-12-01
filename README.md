@@ -27,7 +27,7 @@
   - [5.6 Architectural Deep-Dive Drawer](#56-architectural-deep-dive-drawer)
 - [6. Tumpukan Teknologi & Alat (Apps & Tools)](#6-tumpukan-teknologi--alat-apps--tools)
 - [7. Panduan Menjalankan (Getting Started)](#7-panduan-menjalankan-getting-started)
-- [8. Konfigurasi Desain & Palet Warna](#8-konfigurasi-desain--palet-warna)
+- [8. Desain, Style & Palet Warna](#8-desain-style--palet-warna)
 - [9. Lisensi & Hak Cipta](#9-lisensi--hak-cipta)
 
 ---
@@ -274,34 +274,64 @@ http://localhost:3000/
 
 ---
 
-## 8. Konfigurasi Desain & Palet Warna
+## 8. Desain, Style & Palet Warna
 
-Portofolio ini dibangun berdasarkan sistem variabel token CSS pada `src/styles/variables.css`:
+Portofolio ini menerapkan sistem desain **Biophilic Architectural Minimalism × Google Material 3 Expressive** yang seluruh tokennya terpusat di `src/styles/variables.css`. Desain menghindari gradien SaaS generik maupun *glassmorphism* berlebihan, dan mengutamakan kejernihan struktur, ruang negatif yang lega, serta garis teknik arsitektural.
+
+### 8.1 Konsep & Estetika Visual
+- **Biophilic Architectural Minimalism:** Perpaduan warna batu alam (*limestone* dan *obsidian moss*), aksen hijau sage botanis, serta garis kontur topografi.
+- **Tectonic Cuts & Hairline Borders:** Menggunakan sudut tegas dengan radius kecil (`--radius-xs: 2px`, `--radius-sm: 4px`, `--radius-md: 8px`, `--radius-lg: 12px`) dan garis pemisah tipis (`--border-hairline`, `--border-strong`, `--border-faint`) menyerupai gambar teknik (*blueprint*).
+- **Surface Elevation Tonal:** Kedalaman antarmuka dibangun melalui lapisan warna permukaan (`--bg-canvas`, `--bg-surface`, `--bg-surface-elevated`, `--bg-surface-sunken`) dan bayangan halus bertingkat (`--elevation-1` hingga `--elevation-3`).
+- **Blueprint & Guilloché Vector Motifs:** Kartu proyek dan sertifikasi menggunakan pola vektor matematis (*Security Guilloché*, *Golden Ratio Grid*, *Cryptographic Lattice*, *Geometric Seal*) serta *reticle brackets* di sudut bingkai.
+
+### 8.2 Sistem Tema Ganda & Palet Warna
+- **Raw Limestone (Light Mode — Default):** Kanvas batu kapur hangat (`#F4F3EF`), permukaan terang (`#FAF9F6`), teks arang (`#1A1C19`), aksen utama *botanical sage* (`#4A5D4E`), dan aksen sekunder *warm sand* (`#C8B69E`).
+- **Deep Obsidian Moss (Dark Mode):** Kanvas gelap organik (`#0D110E`), permukaan kartu (`#141915` / `#1B221D`), teks terang (`#F4F3EF`), aksen sage teriluminasi (`#75927A`), serta teks badge `#B4CEB8`.
+- **Circular Wave Theme Transition:** Transisi pergantian tema memakai **Web View Transitions API** berbentuk gelombang lingkaran dari titik klik tombol.
 
 ```css
 :root {
-  /* Limestone Palette (Light Mode Default) */
-  --bg-canvas: #F4F3EF;          /* Kertas arsitektural hangat */
-  --bg-surface: #FFFFFF;         /* Kartu dan permukaan atas */
-  --text-primary: #1C231E;       /* Teks hitam arang botanik */
-  --accent-primary: #4A5D4E;     /* Hijau sage tua biofilik */
-  --accent-gold: #D4AF37;        /* Aksen emas proporsi rasio emas */
-  
+  /* Raw Limestone Palette (Light Mode Default) */
+  --bg-canvas: #F4F3EF;          /* Batu kapur hangat */
+  --bg-surface: #FAF9F6;         /* Permukaan kartu */
+  --bg-surface-sunken: #ECEAE4;  /* Permukaan cekung / chassis */
+  --text-primary: #1A1C19;       /* Teks arang botanik */
+  --accent-primary: #4A5D4E;     /* Hijau sage biofilik */
+  --accent-secondary: #C8B69E;   /* Pasir hangat */
+
   /* Font Family Stacks */
-  --font-display: 'Syne', sans-serif;
+  --font-display: 'Syne', system-ui, -apple-system, sans-serif;
   --font-editorial: 'Instrument Serif', Georgia, serif;
-  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Space Mono', ui-monospace, monospace;
 }
 
 [data-theme="dark"] {
-  /* Obsidian Palette (Dark Mode) */
-  --bg-canvas: #0E1310;          /* Hitam obsidian organik */
-  --bg-surface: #141B16;         /* Permukaan elevated gelap */
-  --text-primary: #EDECE8;       /* Teks putih gading */
-  --accent-primary: #74A872;     /* Hijau sage cerah teriluminasi */
+  /* Deep Obsidian Moss Palette (Dark Mode) */
+  --bg-canvas: #0D110E;          /* Hitam obsidian lumut */
+  --bg-surface: #141915;         /* Permukaan gelap */
+  --bg-surface-elevated: #1B221D;/* Kartu elevated */
+  --text-primary: #F4F3EF;       /* Teks gading hangat */
+  --accent-primary: #75927A;     /* Hijau sage lembut */
+  --badge-text: #B4CEB8;         /* Teks badge terverifikasi */
 }
 ```
+
+### 8.3 Hierarki Tipografi (4-Font Stack & Fluid Clamp)
+- **Display (`Syne`):** Judul utama *hero* (`--font-hero`) dan judul setiap section (`--font-title-lg`) dengan karakter geometris modern.
+- **Editorial (`Instrument Serif` Italic):** Aksen tipografi editorial untuk kata kunci utama pada *headline*.
+- **Body (`Plus Jakarta Sans`):** Tipografi utama untuk narasi, deskripsi proyek, dan keterbacaan paragraf panjang (`--leading-relaxed: 1.65`).
+- **Monospace (`JetBrains Mono`):** Label telemetri, indeks section (`01 // WELCOME`, `04 // PRJ`, `05 // CRT`), koordinat geografis, badge status, dan terminal admin.
+- Seluruh skala ukuran font menggunakan `clamp(...)` agar responsif secara otomatis di berbagai ukuran layar.
+
+### 8.4 Tata Letak, Gerak & Desain Mobile
+- **Asymmetric 12-Column Grid:** Kontainer maksimal `1540px` (`--container-max`) dengan gutter responsif (`--gutter-x`) dan garis bantu arsitektural.
+- **Expressive Motion & Desktop 3D Camera:** Menggunakan kurva pegas Material 3 Expressive (`--ease-expressive: cubic-bezier(0.2, 0.0, 0, 1.0)` dan `--ease-smooth: cubic-bezier(0.16, 1, 0.3, 1)`). Pada layar desktop, `#parallax-viewport` menerapkan kamera 3D halus (*pitch*, *yaw*, *roll*, *dolly*) dan *scroll-scale* kartu.
+- **Apple-Style Admin Terminal:** Konsol admin mengadopsi desain jendela bergaya macOS dengan kontrol lampu lalu lintas (*close/minimize/maximize*) dan *custom scroller*.
+- **Mobile-First Clarity (`<= 768px`):**
+  - Menonaktifkan efek *3D scroll*, *parallax*, *smooth scroller* Lenis, serta section komputasi berat (`#lab` dan `#weather`) demi guliran asli (*native scroll*) yang ringan dan hemat baterai.
+  - Kartu proyek disusun ringkas dengan thumbnail *full-size* (`16:9`, `object-fit: cover`) selalu di bagian atas.
+  - Kronologi karier dan pengalaman ditata dengan garis rel vertikal (*timeline rail*), titik penanda, dan badge tahun yang jelas.
 
 ---
 
